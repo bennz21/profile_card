@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Bennz is a full-stack software developer building sports science and athlete management tools." />
+  <meta name="theme-color" content="#f3f5f0" />
+  <title>Developer Profile</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('bennz-theme');
+        const theme = saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="Bennz, home"><span class="wordmark-dot" aria-hidden="true"></span>BENNZ<span class="wordmark-period">.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8a8.6 8.6 0 1 0 11.7 11.7Z"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <span class="theme-label">Dark theme</span>
+    </button>
+  </header>
+
+  <main class="wrap page-content" id="top">
+    <section class="intro-grid" aria-labelledby="profile-name">
+      <article class="profile-panel panel">
+        <div class="profile-topline"><span class="eyebrow">PROFILE / 01</span><span class="availability"><span class="availability-dot" aria-hidden="true"></span><span id="availability-status"></span></span></div>
+        <div class="profile-main">
+          <div class="avatar" id="profile-avatar" aria-label="Profile initials"><img class="avatar-photo object-cover rounded-full" id="profile-photo" alt="" /><span class="avatar-initial"></span><span class="avatar-dot">.</span></div>
+          <div class="identity">
+            <p class="eyebrow accent-text" id="role-eyebrow"></p>
+            <h1 id="profile-name"></h1>
+            <p class="role"><span id="profile-role"></span> <span class="role-at">at</span><br class="mobile-break" /> <span id="company-name"></span></p>
+            <p class="location"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8.2c0 4.2-6 9.3-6 9.3S4 12.4 4 8.2a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg><span id="profile-location"></span><span class="remote-note">· Open to Remote</span></p>
+          </div>
+        </div>
+        <div class="profile-divider"></div>
+        <p class="bio" id="profile-bio"></p>
+        <div class="focus-row"><span class="focus-label">STACK</span><span id="focus-areas"></span></div>
+        <nav class="profile-actions" aria-label="Recruiter links">
+          <a class="action-link action-primary" id="portfolio-link" href="#" target="_blank" rel="noreferrer">Portfolio <span aria-hidden="true">↗</span></a>
+          <a class="action-link" id="github-link" href="#" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="action-link" id="linkedin-link" href="#" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="action-link" id="email-link" href="#">Email <span aria-hidden="true">↗</span></a>
+        </nav>
+      </article>
+
+      <aside class="education-panel panel" aria-labelledby="education-title">
+        <div class="section-heading"><span class="eyebrow">BACKGROUND / 02</span><span class="heading-mark" aria-hidden="true">↗</span></div>
+        <h2 id="education-title">Learning by<br class="education-title-break" /> doing.</h2>
+        <div class="education-list" id="education-list"></div>
+        <p class="field-note"><span aria-hidden="true">✳</span> <span id="field-note"></span></p>
+      </aside>
+    </section>
+
+    <section class="skills-section" aria-labelledby="skills-title">
+      <div class="section-heading skills-heading"><div><span class="eyebrow">TOOLKIT / 03</span><h2 id="skills-title">What I work with<span class="accent-text">.</span></h2></div><p>Practical tools for<br class="desktop-break" /> real-world performance.</p></div>
+      <div class="skills-grid" id="skills-grid"></div>
+      <div class="tool-row" id="tool-row"><span class="tool-label">ALSO IN THE KIT</span></div>
+    </section>
+
+    <section class="challenge panel" aria-labelledby="challenge-title">
+      <div class="challenge-copy"><span class="eyebrow">FIELD TEST / 04</span><h2 id="challenge-title">Reaction Time<br /><span>Challenge</span></h2><p>Wait for green. Then react as fast as you can. False starts count as practice.</p><div class="performance" aria-live="polite"><span class="performance-symbol" aria-hidden="true">✳</span><span id="performance-label">Ready when you are</span></div></div>
+      <div class="challenge-play">
+        <button class="reaction-zone" id="reaction-zone" type="button" aria-label="Reaction test area. Press start to begin." aria-describedby="reaction-message">
+          <span class="zone-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v7m0 10v7M4 16h7m10 0h7M7.5 7.5l5 5m7 7 5 5m0-17-5 5m-7 7-5 5"/></svg></span>
+          <span class="zone-message" id="reaction-message">Ready to test your reflexes?</span>
+          <span class="zone-hint" id="reaction-hint">Press start to begin</span>
+        </button>
+        <div class="challenge-controls"><button class="start-button" id="start-button" type="button"><span>Start challenge</span><span aria-hidden="true">↗</span></button><p class="keyboard-hint">During the test, click, tap, or press <kbd>Space</kbd></p></div>
+        <div class="score-row" aria-label="Your scores"><div><span class="score-label">LAST TIME</span><strong id="last-score">—<small> ms</small></strong></div><div><span class="score-label">PERSONAL BEST</span><strong id="best-score">—<small> ms</small></strong></div><div><span class="score-label">LAST 5 AVG</span><strong id="average-score">—<small> ms</small></strong></div></div>
+      </div>
+    </section>
+
+    <footer class="site-footer"><p>BUILT WITH PURPOSE <span class="accent-text">✳</span> BENGALURU, INDIA</p></footer>
+  </main>
+</body>
+</html>
